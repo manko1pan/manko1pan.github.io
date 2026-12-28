@@ -1,4 +1,4 @@
-const CACHE = 'family-v1';
+const CACHE = 'family-v2';
 const CORE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 const EXTRA = ["https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js", "https://raw.githubusercontent.com/aymanko77/family/main/sk.jpg"];
 const HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com', 'raw.githubusercontent.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];

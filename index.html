@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="آل البق">
+<meta name="apple-mobile-web-app-title" content="آل البق وأبو النجا">
 <link rel="canonical" href="https://manko1pan.github.io/">
 <meta property="og:title" content="ديوان عائلة أبناء إبراهيم سليمان البوقي — آل البق وأبو النجا">
 <meta property="og:description" content="ديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا) — النسب، شجرة العائلة التفاعلية، القيادات التعليمية، وصور العائلة">
@@ -546,7 +546,7 @@
     padding:3px 11px;background:rgba(77,107,254,.15);border-radius:999px;
   }
   .static-tree .cards-grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px;
     align-items:start;
   }
   .static-tree .person-card{
@@ -639,7 +639,7 @@
     color:var(--blue-3);font-weight:700;font-size:.82rem;
   }
   .pioneers-grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));
     gap:14px;max-width:1040px;margin:0 auto;
   }
   .pioneer-card{
@@ -1200,7 +1200,7 @@
     .brand-mark{width:38px;height:38px}
     .brand-title{font-size:.76rem}
     .brand-sub{font-size:.6rem}
-    .menu-btn{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+    .nav .menu-btn,.nav .share-btn{width:38px;height:38px;flex-basis:38px;border-radius:11px}
     .hero{padding:26px 0 20px}
     .home-cards{gap:10px;margin:16px auto 24px}
     .home-card{padding:16px 8px;border-radius:15px}
@@ -1275,6 +1275,42 @@
     .msg{font-size:.84rem}
   }
 </style>
+<style>
+  .head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .share-btn{width:40px;height:40px;flex-shrink:0;border-radius:10px;cursor:pointer;display:grid;place-items:center;padding:0;color:var(--text);background:var(--bg-elev);border:1px solid var(--border)}
+  .share-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+  @media (hover:hover){.share-btn:hover{background:rgba(77,107,254,.14)}}
+  .share-btn:focus-visible,.sh button:focus-visible,.sh a:focus-visible,.app-card button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .app-card{max-width:980px;margin:0 auto 14px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;text-align:start;position:relative;
+    background:linear-gradient(135deg,var(--card),#1b2a55);border:1px solid rgba(251,191,36,.38);box-shadow:var(--shadow-md)}
+  .app-card[hidden]{display:none}
+  .app-card img{width:56px;height:56px;border-radius:14px;border:1px solid rgba(251,191,36,.6);flex-shrink:0}
+  .app-card div{flex:1;min-width:0;line-height:1.6}
+  .app-card strong{display:block;color:#fff;font-size:.95rem;font-weight:900}
+  .app-card span{color:var(--muted);font-size:.75rem;font-weight:600}
+  .app-card button,.sh-copy button{border:0;cursor:pointer;border-radius:11px;padding:9px 18px;font:900 .85rem "Cairo",sans-serif;color:#1c1204;background:linear-gradient(135deg,var(--gold-3),var(--gold));flex-shrink:0}
+
+  .sh{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,8,18,.72)}
+  .sh[hidden]{display:none}
+  .sh-box{width:min(440px,100%);background:var(--bg-2);border:1px solid var(--border-2);border-bottom:0;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:var(--shadow-lg);animation:shUp .25s ease}
+  @keyframes shUp{from{transform:translateY(40px);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.sh-box{animation:none}}
+  @media (min-width:640px){.sh{align-items:center}.sh-box{border-radius:24px;border-bottom:1px solid var(--border-2)}}
+  .sh-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .sh-top img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold)}
+  .sh-top div{flex:1;line-height:1.6}
+  .sh-top h3{font-size:1rem;color:#fff;font-weight:900}
+  .sh-top p{font-size:.75rem;color:var(--muted);font-weight:600}
+  .sh-close{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);color:var(--text);cursor:pointer}
+  .sh-apps{display:flex;justify-content:space-around;margin-bottom:18px}
+  .sh-apps a,.sh-apps button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;color:var(--text);font:700 .74rem "Cairo",sans-serif}
+  .sh-apps i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff}
+  .sh-apps svg{width:26px;height:26px;fill:currentColor}
+  .sh-apps [hidden]{display:none}
+  .sh-copy{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:14px;background:var(--bg);border:1px solid var(--border-2)}
+  .sh-copy input{flex:1;min-width:0;background:none;border:0;color:var(--blue-4);font-size:.8rem;direction:ltr;text-align:left}
+</style>
 </head>
 <body>
 
@@ -1296,7 +1332,7 @@
       <a href="#notes" class="nav-link" data-nav="notes">📋 ملاحظات</a>
       <a href="#dev" class="nav-link" data-nav="dev">👨‍💻 المطور</a>
     </nav>
-    <div class="head-actions"><button type="button" class="share-btn" id="shareBtn" aria-label="مشاركة الموقع" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
+    <div class="head-actions"><button type="button" class="share-btn" id="shareBtn" aria-label="مشاركة الموقع" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
   </div>
 </header>
 
@@ -3819,42 +3855,6 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 </script>
 
-<style>
-  .head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-  .share-btn{width:40px;height:40px;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:var(--gold);background:var(--bg-elev);border:1px solid rgba(251,191,36,.4)}
-  .share-btn:hover{background:rgba(251,191,36,.14)}
-  .share-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
-  .share-btn:focus-visible,.sh button:focus-visible,.sh a:focus-visible,.app-card button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-
-  .app-card{max-width:980px;margin:0 auto 14px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;text-align:start;position:relative;
-    background:linear-gradient(135deg,var(--card),#1b2a55);border:1px solid rgba(251,191,36,.38);box-shadow:var(--shadow-md)}
-  .app-card[hidden]{display:none}
-  .app-card img{width:56px;height:56px;border-radius:14px;border:1px solid rgba(251,191,36,.6);flex-shrink:0}
-  .app-card div{flex:1;min-width:0;line-height:1.6}
-  .app-card strong{display:block;color:#fff;font-size:.95rem;font-weight:900}
-  .app-card span{color:var(--muted);font-size:.75rem;font-weight:600}
-  .app-card button,.sh-copy button{border:0;cursor:pointer;border-radius:11px;padding:9px 18px;font:900 .85rem "Cairo",sans-serif;color:#1c1204;background:linear-gradient(135deg,var(--gold-3),var(--gold));flex-shrink:0}
-
-  .sh{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,8,18,.72)}
-  .sh[hidden]{display:none}
-  .sh-box{width:min(440px,100%);background:var(--bg-2);border:1px solid var(--border-2);border-bottom:0;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:var(--shadow-lg);animation:shUp .25s ease}
-  @keyframes shUp{from{transform:translateY(40px);opacity:0}}
-  @media (prefers-reduced-motion:reduce){.sh-box{animation:none}}
-  @media (min-width:640px){.sh{align-items:center}.sh-box{border-radius:24px;border-bottom:1px solid var(--border-2)}}
-  .sh-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-  .sh-top img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold)}
-  .sh-top div{flex:1;line-height:1.6}
-  .sh-top h3{font-size:1rem;color:#fff;font-weight:900}
-  .sh-top p{font-size:.75rem;color:var(--muted);font-weight:600}
-  .sh-close{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);color:var(--text);cursor:pointer}
-  .sh-apps{display:flex;justify-content:space-around;margin-bottom:18px}
-  .sh-apps a,.sh-apps button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;color:var(--text);font:700 .74rem "Cairo",sans-serif}
-  .sh-apps i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff}
-  .sh-apps svg{width:26px;height:26px;fill:currentColor}
-  .sh-apps [hidden]{display:none}
-  .sh-copy{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:14px;background:var(--bg);border:1px solid var(--border-2)}
-  .sh-copy input{flex:1;min-width:0;background:none;border:0;color:var(--blue-4);font-size:.8rem;direction:ltr;text-align:left}
-</style>
 <div class="sh" id="shareSheet" hidden>
   <div class="sh-box" role="dialog" aria-modal="true" aria-labelledby="shTitle">
     <div class="sh-top"><img src="icon-192.png" alt=""><div><h3 id="shTitle">شارك موقع العائلة</h3><p>ديوان آل البق وأبو النجا</p></div><button type="button" class="sh-close" aria-label="إغلاق">✕</button></div>
