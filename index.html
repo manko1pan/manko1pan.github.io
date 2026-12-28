@@ -7,7 +7,10 @@
 <meta name="description" content="ديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا) — النسب، شجرة العائلة التفاعلية، القيادات التعليمية، وصور العائلة" />
 <meta name="theme-color" content="#0a1220" />
 <link rel="icon" type="image/jpeg" href="https://manko1pan.github.io/favicon.jpg">
-<link rel="apple-touch-icon" href="https://manko1pan.github.io/favicon.jpg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="آل البق">
 <link rel="canonical" href="https://manko1pan.github.io/">
 <meta property="og:title" content="ديوان عائلة أبناء إبراهيم سليمان البوقي — آل البق وأبو النجا">
 <meta property="og:description" content="ديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا) — النسب، شجرة العائلة التفاعلية، القيادات التعليمية، وصور العائلة">
@@ -992,15 +995,6 @@
   footer .foot-dev:hover{background:rgba(77,107,254,.25);color:#fff}
 
   /* ===== Floating ===== */
-  .back-top{
-    position:fixed;bottom:22px;left:22px;width:42px;height:42px;border-radius:11px;
-    background:linear-gradient(135deg,var(--blue),#324cc7);color:#fff;border:none;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;
-    opacity:0;pointer-events:none;transition:.3s;
-    box-shadow:0 8px 22px rgba(0,0,0,.4);z-index:90;
-  }
-  .back-top.show{opacity:1;pointer-events:auto}
-  .back-top:hover{transform:translateY(-3px)}
 
   /* ===== Chat ===== */
   .chat-fab{
@@ -1302,7 +1296,7 @@
       <a href="#notes" class="nav-link" data-nav="notes">📋 ملاحظات</a>
       <a href="#dev" class="nav-link" data-nav="dev">👨‍💻 المطور</a>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+    <div class="head-actions"><button type="button" class="share-btn" id="shareBtn" aria-label="مشاركة الموقع" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
   </div>
 </header>
 
@@ -1525,7 +1519,6 @@
   </div>
 </footer>
 
-<button class="back-top" id="backTop" aria-label="العودة للأعلى">↑</button>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="عرض الصورة">
   <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
@@ -3812,20 +3805,8 @@ window.GALLERY_URLS = [
 })();
 
 /* ============================================================
-   ====== Back to top & Init ======
+   ====== Init ======
    ============================================================ */
-(function(){
-  var backTop = document.getElementById('backTop');
-  if (backTop){
-    window.addEventListener('scroll', function(){
-      if (window.scrollY > 300) backTop.classList.add('show');
-      else backTop.classList.remove('show');
-    });
-    backTop.addEventListener('click', function(){
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-})();
 
 document.addEventListener('DOMContentLoaded', function(){
   initEditables();
@@ -3836,6 +3817,96 @@ document.addEventListener('DOMContentLoaded', function(){
     el.addEventListener('click', function(){ setTimeout(function(){ window.__ensureTreeRendered(); }, 80); });
   });
 });
+</script>
+
+<style>
+  .head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .share-btn{width:40px;height:40px;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:var(--gold);background:var(--bg-elev);border:1px solid rgba(251,191,36,.4)}
+  .share-btn:hover{background:rgba(251,191,36,.14)}
+  .share-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+  .share-btn:focus-visible,.sh button:focus-visible,.sh a:focus-visible,.app-card button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .app-card{max-width:980px;margin:0 auto 14px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;text-align:start;position:relative;
+    background:linear-gradient(135deg,var(--card),#1b2a55);border:1px solid rgba(251,191,36,.38);box-shadow:var(--shadow-md)}
+  .app-card[hidden]{display:none}
+  .app-card img{width:56px;height:56px;border-radius:14px;border:1px solid rgba(251,191,36,.6);flex-shrink:0}
+  .app-card div{flex:1;min-width:0;line-height:1.6}
+  .app-card strong{display:block;color:#fff;font-size:.95rem;font-weight:900}
+  .app-card span{color:var(--muted);font-size:.75rem;font-weight:600}
+  .app-card button,.sh-copy button{border:0;cursor:pointer;border-radius:11px;padding:9px 18px;font:900 .85rem "Cairo",sans-serif;color:#1c1204;background:linear-gradient(135deg,var(--gold-3),var(--gold));flex-shrink:0}
+
+  .sh{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,8,18,.72)}
+  .sh[hidden]{display:none}
+  .sh-box{width:min(440px,100%);background:var(--bg-2);border:1px solid var(--border-2);border-bottom:0;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:var(--shadow-lg);animation:shUp .25s ease}
+  @keyframes shUp{from{transform:translateY(40px);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.sh-box{animation:none}}
+  @media (min-width:640px){.sh{align-items:center}.sh-box{border-radius:24px;border-bottom:1px solid var(--border-2)}}
+  .sh-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .sh-top img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold)}
+  .sh-top div{flex:1;line-height:1.6}
+  .sh-top h3{font-size:1rem;color:#fff;font-weight:900}
+  .sh-top p{font-size:.75rem;color:var(--muted);font-weight:600}
+  .sh-close{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);color:var(--text);cursor:pointer}
+  .sh-apps{display:flex;justify-content:space-around;margin-bottom:18px}
+  .sh-apps a,.sh-apps button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;color:var(--text);font:700 .74rem "Cairo",sans-serif}
+  .sh-apps i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff}
+  .sh-apps svg{width:26px;height:26px;fill:currentColor}
+  .sh-apps [hidden]{display:none}
+  .sh-copy{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:14px;background:var(--bg);border:1px solid var(--border-2)}
+  .sh-copy input{flex:1;min-width:0;background:none;border:0;color:var(--blue-4);font-size:.8rem;direction:ltr;text-align:left}
+</style>
+<div class="sh" id="shareSheet" hidden>
+  <div class="sh-box" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="sh-top"><img src="icon-192.png" alt=""><div><h3 id="shTitle">شارك موقع العائلة</h3><p>ديوان آل البق وأبو النجا</p></div><button type="button" class="sh-close" aria-label="إغلاق">✕</button></div>
+    <div class="sh-apps">
+      <a id="shWa" target="_blank" rel="noopener" style="--c:#1faf54"><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm4.9 14c-.2.6-1.2 1.2-1.700 1.2-.5.1-1 .2-3.300-.7-2.800-1.200-4.500-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.3-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.200.5.300.100.100.100.700-.100 1.300z"/></svg></i>واتساب</a>
+      <a id="shFb" target="_blank" rel="noopener" style="--c:#1877f2"><i><svg viewBox="0 0 24 24"><path d="M13.500 22v-8h2.700l.5-3.300h-3.200V8.600c0-.9.4-1.700 1.800-1.700h1.500V4.100S15.500 3.900 14.200 3.900c-2.700 0-4.300 1.600-4.300 4.500v2.300H7V14h2.900v8z"/></svg></i>فيسبوك</a>
+      <a id="shTg" target="_blank" rel="noopener" style="--c:#229ed9"><i><svg viewBox="0 0 24 24"><path d="M21.500 4 2.700 11.300c-1 .4-1 1.100 0 1.400l4.800 1.500 1.800 5.700c.2.600.4.700.9.200l2.600-2.500 4.900 3.600c.9.500 1.500.2 1.700-.8L22.600 5.200c.300-1.200-.400-1.700-1.100-1.200zM9 13.800l8.800-5.500-7 6.700-.3 3z"/></svg></i>تيليجرام</a>
+      <button type="button" id="shMore" style="--c:#324cc7"><i>⋯</i>المزيد</button>
+    </div>
+    <div class="sh-copy"><input id="shLink" readonly aria-label="رابط الموقع"><button type="button" id="shCopy">نسخ الرابط</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var HOME = location.origin + location.pathname.replace(/index\.html$/, '');
+  var TEXT = 'ديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا)';
+  var $ = function(id){ return document.getElementById(id); };
+  var sheet = $('shareSheet'), btn = $('shareBtn'), link = $('shLink'), copyBtn = $('shCopy');
+  link.value = HOME;
+  var full = encodeURIComponent(TEXT + '\n' + HOME), u = encodeURIComponent(HOME);
+  $('shWa').href = 'https://wa.me/?text=' + full;
+  $('shFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  $('shTg').href = 'https://t.me/share/url?url=' + u + '&text=' + encodeURIComponent(TEXT);
+  $('shMore').hidden = !navigator.share;
+  $('shMore').onclick = function(){ navigator.share({ title: 'آل البق وأبو النجا', text: TEXT, url: HOME }).catch(function(){}); };
+  function close(){ sheet.hidden = true; btn.focus(); }
+  btn.onclick = function(){ $('navLinks') && $('navLinks').classList.remove('open'); copyBtn.textContent = 'نسخ الرابط'; sheet.hidden = false; sheet.querySelector('.sh-close').focus(); };
+  sheet.onclick = function(e){ if (e.target === sheet || e.target.closest('.sh-close')) close(); };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) close(); });
+  copyBtn.onclick = function(){
+    function done(){ copyBtn.textContent = 'تم النسخ ✓'; }
+    function old(){ link.select(); if (document.execCommand('copy')) done(); }
+    if (navigator.clipboard) navigator.clipboard.writeText(HOME).then(done, old); else old();
+  };
+
+  /* كارت تثبيت التطبيق */
+  var card = document.createElement('div'); card.className = 'app-card';
+  card.innerHTML = '<img src="icon-192.png" alt=""><div><strong>تطبيق العائلة على موبايلك</strong><span>يفتح من الشاشة الرئيسية بضغطة واحدة</span></div><button type="button">ثبّت</button>';
+  var cards = document.querySelector('#page-home .home-cards');
+  if (cards) cards.after(card);
+  card.hidden = !!(matchMedia('(display-mode: standalone)').matches || navigator.standalone);
+  var deferred = null, info = card.querySelector('span');
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
+  window.addEventListener('appinstalled', function(){ card.hidden = true; });
+  card.querySelector('button').onclick = async function(){
+    if (deferred){ deferred.prompt(); await deferred.userChoice; deferred = null; return; }
+    info.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent)
+      ? 'من Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»'
+      : 'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»';
+  };
+  if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js'); });
+})();
 </script>
 </body>
 </html>
