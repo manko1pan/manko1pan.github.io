@@ -9,6 +9,7 @@
 <link rel="icon" type="image/jpeg" href="https://manko1pan.github.io/favicon.jpg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json?v=3">
+<script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;window.dispatchEvent(new Event('bip-ready'));});</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="آل البق وأبو النجا">
 <link rel="canonical" href="https://manko1pan.github.io/">
@@ -3895,12 +3896,19 @@ document.addEventListener('DOMContentLoaded', function(){
   card.innerHTML = '<img src="icon-192.png" alt=""><div><strong>تطبيق العائلة على موبايلك</strong><span>يفتح من الشاشة الرئيسية بضغطة واحدة</span></div><button type="button">ثبّت</button>';
   var cards = document.querySelector('#page-home .home-cards');
   if (cards) cards.after(card);
-  card.hidden = !!(matchMedia('(display-mode: standalone)').matches || navigator.standalone);
-  var deferred = null, info = card.querySelector('span');
-  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
-  window.addEventListener('appinstalled', function(){ card.hidden = true; });
+  var standalone = !!(matchMedia('(display-mode: standalone)').matches || navigator.standalone);
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  card.hidden = standalone || !(isIOS || window.__bip);
+  var deferred = window.__bip || null, info = card.querySelector('span');
+  window.addEventListener('bip-ready', function(){ deferred = window.__bip; if (!standalone) card.hidden = false; });
+  window.addEventListener('appinstalled', function(){ card.hidden = true; window.__bip = deferred = null; });
   card.querySelector('button').onclick = async function(){
-    if (deferred){ deferred.prompt(); await deferred.userChoice; deferred = null; return; }
+    if (deferred){
+      deferred.prompt();
+      var choice = await deferred.userChoice; window.__bip = deferred = null;
+      if (choice.outcome === 'accepted') card.hidden = true;
+      return;
+    }
     info.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent)
       ? 'من Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»'
       : 'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»';
