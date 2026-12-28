@@ -1,5 +1,5 @@
-const CACHE = 'family-v2';
-const CORE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'family-v3';
+const CORE = ['./', 'icon-192.png', 'icon-512.png'];
 const EXTRA = ["https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js", "https://raw.githubusercontent.com/aymanko77/family/main/sk.jpg"];
 const HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com', 'raw.githubusercontent.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 
@@ -13,7 +13,7 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || url.pathname.endsWith('/manifest.json')) return;
   const scope = new URL(self.registration.scope);
   if (req.mode === 'navigate') {
     if (url.pathname !== scope.pathname && url.pathname !== scope.pathname + 'index.html') return;
